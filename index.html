@@ -1,20 +1,1756 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/images/branding/jct-favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="JCT Education Center - Professional language education in Jordan. Specializing in Chinese (Mandarin), English, and Arabic for Non-Native Speakers." />
-    <meta name="keywords" content="JCT Education Center, language learning, Jordan, Amman, Chinese courses, English courses, Arabic courses, HSK, IELTS" />
-    <title>JCT Education Center | Professional Language Institution - Jordan</title>
-    <!-- Google Fonts for Cairo (Arabic) & Inter (English) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-brand-sand text-slate-800 antialiased selection:bg-brand-teal selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html><html dir="ltr" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>JCT Education Center - Language + Culture + Connection</title>
+<!-- Font Awesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<!-- Google Fonts: Inter and Cairo (for Arabic support) -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Config -->
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandTeal: {
+              DEFAULT: '#004B50',
+              dark: '#003338',
+              deep: '#002528',
+              light: '#076167',
+              surface: '#F4F9F9'
+            },
+            brandRed: {
+              DEFAULT: '#E5342B',
+              hover: '#C8281F'
+            },
+            brandYellow: {
+              DEFAULT: '#FFD447',
+              dark: '#F5BE25'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: CustomStyles -->
+<style data-purpose="custom-styling">
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    [dir="rtl"] body, [dir="rtl"] * {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+    .hero-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .custom-shadow {
+      box-shadow: 0 10px 30px -5px rgba(0, 75, 80, 0.08);
+    }
+    .course-card-transition {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .course-card-transition:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px -5px rgba(0, 75, 80, 0.14);
+    }
+  </style>
+<!-- END: CustomStyles -->
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+<!-- BEGIN: GlobalHeader -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300" data-purpose="site-navigation" id="main-header">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<!-- Brand Logo -->
+<a aria-label="JCT Education Center Home" class="flex items-center gap-3 group focus:outline-none" href="#home" onclick="navigateToPage('home')">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<img src="images/logo.svg" alt="JCT Education Center logo" class="w-11 h-11 object-contain">
+<circle cx="30" cy="30" fill="#F4F9F9" r="28" stroke="#E2E8F0" stroke-width="1.5"></circle>
+<path d="M12 28C15 16 28 10 38 12C45 13.5 50 18 48 24C46 30 38 33 30 32C22 31 16 35 15 41C14 47 21 51 28 50C36 49 43 43 45 35" stroke="#E5342B" stroke-linecap="round" stroke-width="4.5"></path>
+<path d="M19 22C23 15 33 13 41 18C44 20 46 24 44 28C42 32 35 34 27 34C19 34 16 40 18 45" stroke="#004B50" stroke-linecap="round" stroke-width="4"></path>
+<path d="M22 25C26 21 34 20 38 24" stroke="#FFD447" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-extrabold text-2xl tracking-tight text-brandTeal flex items-center gap-1.5 leading-none">
+              JCT
+            </span>
+<span class="text-xs font-semibold tracking-wider text-brandTeal uppercase mt-1">Education Center</span>
+<span class="text-[10px] text-gray-500 font-medium tracking-tight" data-i18n="header_tagline">Language + Culture + Connection</span>
+</div>
+</a>
+<!-- Desktop Navigation Links -->
+<nav aria-label="Main Navigation" class="hidden md:flex items-center space-x-7 rtl:space-x-reverse">
+<a class="nav-item text-brandRed font-bold border-b-2 border-brandRed pb-1 transition-colors text-[15px]" data-nav="home" href="#home" onclick="navigateToPage('home')">
+<span data-i18n="nav_home">Home</span>
+</a>
+<a class="nav-item text-gray-700 hover:text-brandRed font-medium transition-colors text-[15px] pb-1" data-nav="about" href="#about" onclick="navigateToPage('about')">
+<span data-i18n="nav_about">About Us</span>
+</a>
+<a class="nav-item text-gray-700 hover:text-brandRed font-medium transition-colors text-[15px] pb-1" data-nav="courses" href="#courses" onclick="navigateToPage('courses')">
+<span data-i18n="nav_courses">Courses</span>
+</a>
+<a class="nav-item text-gray-700 hover:text-brandRed font-medium transition-colors text-[15px] pb-1" data-nav="approach" href="#approach" onclick="navigateToPage('approach')">
+<span data-i18n="nav_approach">Our Approach</span>
+</a>
+<a class="nav-item text-gray-700 hover:text-brandRed font-medium transition-colors text-[15px] pb-1" data-nav="contact" href="#contact" onclick="navigateToPage('contact')">
+<span data-i18n="nav_contact">Contact Us</span>
+</a>
+</nav>
+<!-- Right Side: Language Switch & CTA -->
+<div class="hidden md:flex items-center space-x-5 rtl:space-x-reverse">
+<div class="flex items-center text-sm font-semibold text-gray-700 border border-gray-200 rounded-full px-3 py-1 bg-gray-50/80">
+<button class="text-brandTeal font-bold hover:text-brandRed transition px-1 focus:outline-none" id="lang-en" onclick="setLanguage('en')">EN</button>
+<span class="text-gray-300 mx-1">|</span>
+<button class="text-gray-600 hover:text-brandRed transition px-1 font-arabic focus:outline-none" id="lang-ar" onclick="setLanguage('ar')">العربية</button>
+</div>
+<a class="inline-flex items-center justify-center bg-brandRed hover:bg-brandRed-hover text-white font-medium px-5 py-2.5 rounded-full text-sm shadow-md hover:shadow-lg transition-all transform active:scale-95 group" href="#contact" onclick="handleInquireClick()">
+<span data-i18n="inquire_now">Inquire Now</span>
+<i class="fa-solid fa-arrow-right ml-2 rtl:rotate-180 rtl:mr-2 rtl:ml-0 text-xs transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"></i>
+</a>
+</div>
+<!-- Mobile Hamburger Button -->
+<div class="flex md:hidden items-center gap-3">
+<button class="text-xs font-bold border border-gray-200 rounded-full px-2.5 py-1 text-brandTeal bg-gray-50" onclick="toggleLanguage()">
+<span id="mobile-lang-text">العربية</span>
+</button>
+<button aria-label="Toggle menu" class="p-2 rounded-lg text-gray-700 hover:text-brandTeal hover:bg-gray-100 focus:outline-none" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+<i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+</button>
+</div>
+</div>
+</div>
+<!-- Mobile Drawer Menu -->
+<div class="hidden md:hidden border-t border-gray-200 bg-white px-4 pt-3 pb-6 shadow-xl animate-fadeIn" id="mobile-menu">
+<div class="flex flex-col space-y-3 font-medium text-base">
+<a class="mobile-nav-item py-2 px-3 rounded-md text-brandRed font-bold bg-red-50" data-nav="home" href="#home" onclick="closeMobileMenu(); navigateToPage('home')">
+<span data-i18n="nav_home">Home</span>
+</a>
+<a class="mobile-nav-item py-2 px-3 rounded-md text-gray-700 hover:bg-gray-50" data-nav="about" href="#about" onclick="closeMobileMenu(); navigateToPage('about')">
+<span data-i18n="nav_about">About Us</span>
+</a>
+<a class="mobile-nav-item py-2 px-3 rounded-md text-gray-700 hover:bg-gray-50" data-nav="courses" href="#courses" onclick="closeMobileMenu(); navigateToPage('courses')">
+<span data-i18n="nav_courses">Courses</span>
+</a>
+<a class="mobile-nav-item py-2 px-3 rounded-md text-gray-700 hover:bg-gray-50" data-nav="approach" href="#approach" onclick="closeMobileMenu(); navigateToPage('approach')">
+<span data-i18n="nav_approach">Our Approach</span>
+</a>
+<a class="mobile-nav-item py-2 px-3 rounded-md text-gray-700 hover:bg-gray-50" data-nav="contact" href="#contact" onclick="closeMobileMenu(); navigateToPage('contact')">
+<span data-i18n="nav_contact">Contact Us</span>
+</a>
+<div class="pt-3 border-t border-gray-100">
+<a class="w-full flex items-center justify-center bg-brandRed hover:bg-brandRed-hover text-white font-medium py-3 rounded-full text-center shadow-md" href="#contact" onclick="closeMobileMenu(); handleInquireClick();">
+<span data-i18n="inquire_now">Inquire Now</span>
+<i class="fa-solid fa-arrow-right ml-2 rtl:rotate-180 rtl:mr-2 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- END: GlobalHeader -->
+<!-- BEGIN: MainContentArea -->
+<main class="flex-grow" data-purpose="app-pages-container" id="main-content">
+<!-- ========================================== -->
+<!-- PAGE 1: HOME PAGE                          -->
+<!-- ========================================== -->
+<div class="page-view block" id="page-home">
+<section class="relative bg-brandTeal text-white overflow-hidden pb-20 pt-12 md:pt-16 lg:pb-32" data-purpose="home-hero">
+<div class="absolute inset-0 pointer-events-none opacity-25 overflow-hidden">
+<div class="absolute -right-20 -bottom-20 w-96 h-96 rounded-full border-[18px] border-brandYellow opacity-20"></div>
+<div class="absolute -left-20 -top-20 w-80 h-80 rounded-full border-[14px] border-brandRed opacity-30"></div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-6 space-y-6 text-center lg:text-left rtl:lg:text-right">
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+<span data-i18n="home_hero_title_1">Learn Languages.</span><br>
+<span class="text-brandYellow" data-i18n="home_hero_title_2">Connect Cultures.</span>
+</h1>
+<p class="text-gray-200 text-lg sm:text-xl font-light max-w-xl mx-auto lg:mx-0" data-i18n="home_hero_subtitle">
+                JCT Education Center – Language + Culture + Connection
+              </p>
+<div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 bg-brandRed hover:bg-brandRed-hover text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 group" href="#contact" onclick="handleInquireClick()">
+<span data-i18n="home_cta_inquire">Inquire About Courses</span>
+<i class="fa-solid fa-arrow-right ml-2.5 rtl:rotate-180 rtl:mr-2.5 rtl:ml-0 text-sm transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"></i>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 bg-white hover:bg-gray-100 text-brandTeal font-semibold rounded-full shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5" href="#contact" onclick="handleTrialLessonClick()">
+<i class="fa-solid fa-play text-xs mr-2 rtl:mr-0 rtl:ml-2 text-brandTeal"></i>
+<span data-i18n="home_cta_trial">Book a Trial Lesson</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-6 relative">
+<div class="relative mx-auto max-w-md lg:max-w-none">
+<div class="absolute -inset-1.5 bg-gradient-to-tr from-brandYellow via-brandRed to-brandTeal rounded-3xl blur-md opacity-30"></div>
+<div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 bg-brandTeal-dark">
+<img alt="Diverse adult students learning together in modern classroom in Amman" class="w-full h-80 sm:h-96 lg:h-[420px] object-cover object-center transform hover:scale-105 transition-transform duration-700" src="images/Home_Hero_Classroom.jpg">
+<div class="absolute inset-0 bg-gradient-to-t from-brandTeal/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4 rtl:left-auto rtl:right-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-xl shadow-lg flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-brandTeal/10 flex items-center justify-center text-brandTeal">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div class="text-left rtl:text-right">
+<p class="text-xs font-bold text-gray-900" data-i18n="badge_amman">📍 Amman, Jordan</p>
+<p class="text-[11px] text-gray-500" data-i18n="badge_in_person">Interactive On-Campus &amp; Online</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="hero-wave">
+<svg class="relative block w-full h-12 text-gray-50 fill-current" preserveAspectRatio="none" viewBox="0 0 1200 120">
+<path d="M0,0 C150,90 350,-40 500,45 C650,130 900,10 1200,50 L1200,120 L0,120 Z"></path>
+</svg>
+</div>
+</section>
+<!-- Home Section 2: Our Language Courses Overview -->
+<section class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-purpose="home-course-overview">
+<div class="flex items-center justify-center gap-4 mb-12">
+<div class="h-0.5 w-16 bg-brandTeal/30 hidden sm:block"></div>
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brandTeal text-center" data-i18n="sec_our_courses_title">
+            Our Language Courses
+          </h2>
+<div class="h-0.5 w-16 bg-brandTeal/30 hidden sm:block"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Chinese Course Card -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 course-card-transition group flex flex-col">
+<div class="h-48 overflow-hidden relative">
+<img alt="Chinese Pagoda with cherry blossoms" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" src="images/Home_Chinese_Course.jpg">
+<span class="absolute top-3 right-3 rtl:right-auto rtl:left-3 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
+                中文
+              </span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-xl font-bold text-gray-900 group-hover:text-brandTeal transition" data-i18n="course_cn_title">Chinese Courses</h3>
+<p class="text-gray-600 text-sm mt-2" data-i18n="course_cn_desc">Learn Chinese, Explore China. From basic tones to conversational fluency.</p>
+</div>
+<div class="mt-6 flex items-center justify-between pt-4 border-t border-gray-50">
+<a class="text-brandRed font-semibold text-sm flex items-center gap-2 group-hover:underline" href="#courses" onclick="navigateToCourse('chinese')">
+<span data-i18n="learn_more">Learn More</span>
+<div class="w-7 h-7 rounded-full bg-red-50 flex items-center justify-center text-brandRed group-hover:bg-brandRed group-hover:text-white transition">
+<i class="fa-solid fa-arrow-right rtl:rotate-180 text-xs"></i>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- English Course Card -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 course-card-transition group flex flex-col">
+<div class="h-48 overflow-hidden relative">
+<img alt="Big Ben London Landmark" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" src="images/Home_English_Course.jpg">
+<span class="absolute top-3 right-3 rtl:right-auto rtl:left-3 bg-brandTeal text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
+                English
+              </span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-xl font-bold text-gray-900 group-hover:text-brandTeal transition" data-i18n="course_en_title">English Courses</h3>
+<p class="text-gray-600 text-sm mt-2" data-i18n="course_en_desc">For All Ages. Academic mastery, work communication, and conversational skills.</p>
+</div>
+<div class="mt-6 flex items-center justify-between pt-4 border-t border-gray-50">
+<a class="text-brandRed font-semibold text-sm flex items-center gap-2 group-hover:underline" href="#courses" onclick="navigateToCourse('english')">
+<span data-i18n="learn_more">Learn More</span>
+<div class="w-7 h-7 rounded-full bg-red-50 flex items-center justify-center text-brandRed group-hover:bg-brandRed group-hover:text-white transition">
+<i class="fa-solid fa-arrow-right rtl:rotate-180 text-xs"></i>
+</div>
+</a>
+</div>
+</div>
+</div>
+<!-- Arabic & Jordanian Dialect Card -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 course-card-transition group flex flex-col">
+<div class="h-48 overflow-hidden relative">
+<img alt="Petra Jordan Treasury Carved into Stone" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" src="images/Home_Arabic_Course.jpg">
+<span class="absolute top-3 right-3 rtl:right-auto rtl:left-3 bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
+                العامية &amp; الفصحى
+              </span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-xl font-bold text-gray-900 group-hover:text-brandTeal transition" data-i18n="course_ar_title">Arabic &amp; Jordanian Dialect</h3>
+<p class="text-gray-600 text-sm mt-2" data-i18n="course_ar_desc">Speak Arabic, Feel at Home. Modern Standard Arabic and authentic Jordanian Ammiya.</p>
+</div>
+<div class="mt-6 flex items-center justify-between pt-4 border-t border-gray-50">
+<a class="text-brandRed font-semibold text-sm flex items-center gap-2 group-hover:underline" href="#courses" onclick="navigateToCourse('arabic')">
+<span data-i18n="learn_more">Learn More</span>
+<div class="w-7 h-7 rounded-full bg-red-50 flex items-center justify-center text-brandRed group-hover:bg-brandRed group-hover:text-white transition">
+<i class="fa-solid fa-arrow-right rtl:rotate-180 text-xs"></i>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Home Section 3: Why Choose JCT? -->
+<section class="py-16 bg-white border-y border-gray-100" data-purpose="home-why-choose">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-center gap-4 mb-12">
+<div class="h-0.5 w-16 bg-brandTeal/30 hidden sm:block"></div>
+<h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brandTeal text-center" data-i18n="sec_why_title">
+              Why Choose JCT?
+            </h2>
+<div class="h-0.5 w-16 bg-brandTeal/30 hidden sm:block"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-brandTeal-surface rounded-2xl p-7 text-center hover:shadow-md transition">
+<div class="w-14 h-14 mx-auto mb-4 bg-white rounded-full flex items-center justify-center text-brandTeal shadow-sm text-2xl">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-900 mb-2" data-i18n="feat_1_title">Practical Learning</h3>
+<p class="text-sm text-gray-600" data-i18n="feat_1_desc">Real-life language skills you can use immediately in daily social and work settings.</p>
+</div>
+<div class="bg-brandTeal-surface rounded-2xl p-7 text-center hover:shadow-md transition">
+<div class="w-14 h-14 mx-auto mb-4 bg-white rounded-full flex items-center justify-center text-brandTeal shadow-sm text-2xl">
+<i class="fa-solid fa-globe"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-900 mb-2" data-i18n="feat_2_title">Cultural Integration</h3>
+<p class="text-sm text-gray-600" data-i18n="feat_2_desc">Discover new cultures through hands-on activities, exchanges, and cultural immersion.</p>
+</div>
+<div class="bg-brandTeal-surface rounded-2xl p-7 text-center hover:shadow-md transition">
+<div class="w-14 h-14 mx-auto mb-4 bg-white rounded-full flex items-center justify-center text-brandTeal shadow-sm text-2xl">
+<i class="fa-solid fa-users"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-900 mb-2" data-i18n="feat_3_title">Personalized Support</h3>
+<p class="text-sm text-gray-600" data-i18n="feat_3_desc">A customized learning plan tailored to your personal schedule, pace, and ambitions.</p>
+</div>
+<div class="bg-brandTeal-surface rounded-2xl p-7 text-center hover:shadow-md transition">
+<div class="w-14 h-14 mx-auto mb-4 bg-white rounded-full flex items-center justify-center text-brandTeal shadow-sm text-2xl">
+<i class="fa-solid fa-earth-americas"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-900 mb-2" data-i18n="feat_4_title">International Community</h3>
+<p class="text-sm text-gray-600" data-i18n="feat_4_desc">Connect globally with students, travelers, and expats living in Jordan.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Home Section 4: Testimonial Carousel -->
+<section class="py-16 md:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" data-purpose="home-testimonial">
+<div class="bg-white rounded-3xl shadow-md border border-gray-100 overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-12 items-center">
+<div class="md:col-span-5 h-64 md:h-80 relative overflow-hidden">
+<img alt="Smiling female student with notebooks" class="w-full h-full object-cover" id="testimonial-avatar" src="images/Home_Testimonial_Student.jpg">
+<div class="absolute inset-0 bg-brandTeal/10"></div>
+</div>
+<div class="md:col-span-7 p-8 md:p-12 relative flex flex-col justify-between">
+<div class="text-brandRed text-5xl font-serif mb-2 select-none leading-none">“</div>
+<div class="min-h-[110px]" id="testimonial-content-wrapper">
+<p class="text-gray-800 text-lg md:text-xl italic font-medium leading-relaxed" data-i18n="quote_3" id="testimonial-quote">The Jordanian Dialect course gave me the exact confidence I needed to navigate daily life in Amman smoothly.</p>
+<p class="text-gray-900 font-bold mt-4" data-i18n="author_3" id="testimonial-author">— David, Expat &amp; Researcher</p>
+</div>
+<div class="flex items-center gap-2 mt-6 pt-4 border-t border-gray-100">
+<button aria-label="Slide 1" class="h-3 rounded-full hover:bg-gray-400 transition-all duration-300 bg-gray-300 w-3" id="dot-0" onclick="setTestimonial(0)"></button>
+<button aria-label="Slide 2" class="h-3 rounded-full hover:bg-gray-400 transition-all duration-300 bg-brandRed w-6" id="dot-1" onclick="setTestimonial(1)"></button>
+<button aria-label="Slide 3" class="h-3 rounded-full hover:bg-gray-400 transition-all duration-300 bg-gray-300 w-3" id="dot-2" onclick="setTestimonial(2)"></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Home Section 5: Universal CTA Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" data-purpose="home-cta-banner">
+<div class="relative rounded-2xl overflow-hidden shadow-xl bg-brandTeal text-white">
+<div class="absolute inset-0 opacity-20 mix-blend-overlay">
+<img alt="Amman Citadel Pillars" class="w-full h-full object-cover object-right" src="images/Home_CTA_Amman_Citadel.jpg">
+</div>
+<div class="relative z-10 px-8 py-10 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="text-center md:text-left rtl:md:text-right">
+<h3 class="text-2xl sm:text-3xl font-extrabold" data-i18n="banner_home_title">Start Your Language Journey Today!</h3>
+<p class="text-gray-200 mt-2 text-sm sm:text-base" data-i18n="banner_home_subtitle">Join JCT and open the door to a more connected world.</p>
+</div>
+<a class="inline-flex items-center px-8 py-3.5 bg-brandRed hover:bg-brandRed-hover text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all whitespace-nowrap group" href="#contact" onclick="handleInquireClick()">
+<span data-i18n="nav_contact">Contact Us</span>
+<i class="fa-solid fa-arrow-right ml-2.5 rtl:rotate-180 rtl:mr-2.5 rtl:ml-0 text-sm transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1"></i>
+</a>
+</div>
+</div>
+</section>
+</div>
+<!-- END: Page 1 Home -->
+<!-- ========================================== -->
+<!-- PAGE 2: ABOUT US PAGE                      -->
+<!-- ========================================== -->
+<div class="page-view hidden" id="page-about">
+<section class="relative bg-brandTeal text-white overflow-hidden pb-16 pt-12 md:pt-16 lg:pb-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-6 space-y-4 text-center lg:text-left rtl:lg:text-right">
+<h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+<span data-i18n="about_title_1">About</span> <span class="text-brandYellow">JCT</span>
+</h1>
+<h2 class="text-2xl font-bold text-gray-100" data-i18n="about_title_2">Bridging Languages, Building Connections</h2>
+<p class="text-gray-200 text-base sm:text-lg leading-relaxed pt-2" data-i18n="about_hero_desc">
+                JCT Education Center is a professional language education institution in Amman, Jordan, dedicated to helping learners master languages, understand diverse cultures, and forge genuine connections.
+              </p>
+</div>
+<div class="lg:col-span-6">
+<div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 bg-brandTeal-dark">
+<img alt="Diverse students learning at JCT" class="w-full h-80 object-cover" src="images/Home_Hero_Classroom.jpg">
+<div class="absolute bottom-3 left-3 rtl:left-auto rtl:right-3 bg-brandTeal-deep/90 backdrop-blur text-white px-3 py-1.5 rounded-lg text-xs font-semibold">
+<i class="fa-solid fa-chalkboard-user mr-1.5 rtl:mr-0 rtl:ml-1.5 text-brandYellow"></i>
+                  Welcome to JCT!
+                </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 flex flex-col justify-between">
+<div>
+<div class="w-12 h-1 bg-brandRed mb-4 rounded-full"></div>
+<h3 class="text-2xl font-bold text-gray-900 mb-3" data-i18n="about_col1_title">Our Mission</h3>
+<p class="text-gray-600 leading-relaxed text-sm sm:text-base" data-i18n="about_col1_desc">
+                To provide high-quality language education that connects people, cultures, and opportunities in Jordan and beyond.
+              </p>
+</div>
+<div class="mt-8 flex justify-center text-brandTeal">
+<div class="w-24 h-24 rounded-full bg-brandTeal-surface flex items-center justify-center text-4xl border-2 border-brandTeal/20">
+<i class="fa-solid fa-bullseye"></i>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+<div class="w-12 h-1 bg-brandRed mb-4 rounded-full"></div>
+<h3 class="text-2xl font-bold text-gray-900 mb-2" data-i18n="about_col2_title">Our Core Values</h3>
+<p class="text-brandTeal font-bold text-sm mb-3">
+<span data-i18n="val_lang">Language</span> + <span data-i18n="val_cult">Culture</span> + <span data-i18n="val_conn">Connection</span>
+</p>
+<p class="text-gray-600 text-sm leading-relaxed mb-6" data-i18n="about_col2_desc">
+              We believe language is more than words — it's a bridge to new cultures, greater opportunities, and lasting friendships.
+            </p>
+<div class="grid grid-cols-3 gap-2 text-center pt-2">
+<div class="bg-brandTeal-surface p-3 rounded-xl flex flex-col items-center">
+<div class="w-9 h-9 rounded-full bg-brandTeal text-white flex items-center justify-center text-sm mb-1.5 shadow">
+<i class="fa-solid fa-comments"></i>
+</div>
+<span class="text-xs font-semibold text-gray-800" data-i18n="val_lang">Language</span>
+</div>
+<div class="bg-brandTeal-surface p-3 rounded-xl flex flex-col items-center">
+<div class="w-9 h-9 rounded-full bg-brandTeal text-white flex items-center justify-center text-sm mb-1.5 shadow">
+<i class="fa-solid fa-globe"></i>
+</div>
+<span class="text-xs font-semibold text-gray-800" data-i18n="val_cult">Culture</span>
+</div>
+<div class="bg-brandTeal-surface p-3 rounded-xl flex flex-col items-center">
+<div class="w-9 h-9 rounded-full bg-brandTeal text-white flex items-center justify-center text-sm mb-1.5 shadow">
+<i class="fa-solid fa-handshake"></i>
+</div>
+<span class="text-xs font-semibold text-gray-800" data-i18n="val_conn">Connection</span>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+<div class="w-12 h-1 bg-brandRed mb-4 rounded-full"></div>
+<h3 class="text-2xl font-bold text-gray-900 mb-5" data-i18n="about_col3_title">Why Choose JCT?</h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<i class="fa-solid fa-circle-check text-emerald-500 text-lg mt-0.5"></i>
+<span class="text-gray-700 text-sm font-medium" data-i18n="about_point_1">Expert Native Teachers</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fa-solid fa-circle-check text-emerald-500 text-lg mt-0.5"></i>
+<span class="text-gray-700 text-sm font-medium" data-i18n="about_point_2">Practical &amp; Interactive Learning</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fa-solid fa-circle-check text-emerald-500 text-lg mt-0.5"></i>
+<span class="text-gray-700 text-sm font-medium" data-i18n="about_point_3">Rich Cultural Immersion Experience</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fa-solid fa-circle-check text-emerald-500 text-lg mt-0.5"></i>
+<span class="text-gray-700 text-sm font-medium" data-i18n="about_point_4">Personalized Learning Support</span>
+</li>
+<li class="flex items-start gap-3">
+<i class="fa-solid fa-circle-check text-emerald-500 text-lg mt-0.5"></i>
+<span class="text-gray-700 text-sm font-medium" data-i18n="about_point_5">A Welcoming International Community</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="py-12 bg-white border-t border-gray-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-5 space-y-4">
+<div class="w-12 h-1 bg-brandRed rounded-full"></div>
+<h2 class="text-3xl font-extrabold text-gray-900" data-i18n="team_title">Our Teaching Team</h2>
+<p class="text-gray-600 leading-relaxed" data-i18n="team_desc">
+                Our team includes experienced native-speaking teachers and professional educators who are passionate about interactive teaching, linguistic excellence, and cultural exchange.
+              </p>
+<div class="pt-2">
+<a class="inline-flex items-center px-6 py-3 bg-brandTeal hover:bg-brandTeal-dark text-white font-medium rounded-full text-sm shadow transition" href="#approach" onclick="navigateToPage('approach')">
+<span data-i18n="team_btn">Meet Our Team</span>
+<i class="fa-solid fa-arrow-right ml-2 rtl:rotate-180 rtl:mr-2 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+</div>
+<div class="lg:col-span-7">
+<div class="rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+<img alt="Five diverse friendly language teachers in modern educational center in Amman" class="w-full h-80 object-cover" src="images/About_Teaching_Team_Group.jpg">
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+<div class="relative rounded-2xl overflow-hidden shadow-xl bg-brandTeal text-white">
+<div class="relative z-10 px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4 text-center md:text-left rtl:md:text-right">
+<div class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-3xl text-brandYellow flex-shrink-0 hidden sm:flex">
+<i class="fa-solid fa-earth-americas"></i>
+</div>
+<div>
+<h3 class="text-2xl font-bold" data-i18n="banner_about_title">Join JCT — Your Language Journey Starts Here!</h3>
+<p class="text-gray-200 text-sm mt-1" data-i18n="banner_about_subtitle">Learn. Connect. Belong.</p>
+</div>
+</div>
+<a class="inline-flex items-center px-7 py-3 bg-brandRed hover:bg-brandRed-hover text-white font-semibold rounded-full shadow-md whitespace-nowrap" href="#contact" onclick="handleInquireClick()">
+<span data-i18n="inquire_now">Inquire Now</span>
+<i class="fa-solid fa-arrow-right ml-2 rtl:rotate-180 rtl:mr-2 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+</div>
+</section>
+</div>
+<!-- END: Page 2 About Us -->
+<!-- ========================================== -->
+<!-- PAGE 3: COURSES PAGE                       -->
+<!-- ========================================== -->
+<div class="page-view hidden" id="page-courses">
+<section class="relative bg-brandTeal text-white overflow-hidden pb-16 pt-12 md:pt-16 lg:pb-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 space-y-4 text-center lg:text-left rtl:lg:text-right">
+<h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+<span data-i18n="courses_title_1">Our</span> <span class="text-brandYellow" data-i18n="courses_title_2">Courses</span>
+</h1>
+<h2 class="text-2xl font-bold text-gray-100" data-i18n="courses_subtitle">Learn. Practice. Achieve.</h2>
+<p class="text-gray-200 text-base sm:text-lg leading-relaxed pt-2 max-w-2xl" data-i18n="courses_desc">
+                At JCT, we offer high-quality language courses in Chinese, English, and Arabic (Jordanian dialect), designed to help you communicate confidently in real-life situations.
+              </p>
+</div>
+<div class="lg:col-span-5">
+<div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 bg-brandTeal-dark">
+<img alt="Students studying course materials with teacher" class="w-full h-72 object-cover" src="images/Approach_International_Classroom.jpg">
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+<!-- Course 1: Chinese Courses -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 grid grid-cols-1 lg:grid-cols-12" id="course-chinese-section">
+<div class="lg:col-span-4 relative h-64 lg:h-auto overflow-hidden">
+<img alt="Chinese Culture and Architecture" class="w-full h-full object-cover" src="images/Home_Chinese_Course.jpg">
+<div class="absolute top-4 left-4 rtl:left-auto rtl:right-4 bg-brandRed text-white px-3 py-1.5 rounded-lg text-sm font-bold shadow-md">
+              中文 Chinese
+            </div>
+</div>
+<div class="lg:col-span-5 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r rtl:lg:border-r-0 rtl:lg:border-l border-gray-100">
+<div>
+<h3 class="text-2xl font-bold text-gray-900" data-i18n="course_cn_detail_title">Chinese Courses</h3>
+<p class="text-brandTeal font-semibold text-sm mt-1" data-i18n="course_cn_detail_sub">Explore China. Speak Chinese.</p>
+<p class="text-gray-600 text-sm mt-4 leading-relaxed" data-i18n="course_cn_detail_text">
+                Our Chinese courses are designed for learners of all levels, from beginners looking to master pinyin and daily conversation, to professionals preparing for HSK certification and business trade.
+              </p>
+</div>
+<div class="mt-8 flex gap-3">
+<a class="px-6 py-2.5 bg-brandRed hover:bg-brandRed-hover text-white font-medium rounded-full text-sm shadow transition" href="#contact" onclick="inquireSpecificCourse('Chinese Course')">
+<span data-i18n="inquire_this_course">Inquire for this Course</span>
+<i class="fa-solid fa-arrow-right ml-1.5 rtl:rotate-180 rtl:mr-1.5 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+</div>
+<div class="lg:col-span-3 p-6 bg-brandTeal-surface/50 flex flex-col justify-center space-y-4 text-xs sm:text-sm">
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-users text-brandRed mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_for">For:</span>
+<p class="text-gray-600" data-i18n="c_cn_for">Students, professionals, and enthusiasts</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-bullseye text-brandRed mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_goals">Goals:</span>
+<p class="text-gray-600" data-i18n="c_cn_goals">Communicate in daily and work settings</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-book-open text-brandRed mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_content">Content:</span>
+<p class="text-gray-600" data-i18n="c_cn_content">Speaking, listening, reading, characters</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-chart-line text-brandRed mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_path">Path:</span>
+<p class="text-gray-600" data-i18n="c_cn_path">Structured levels: Basic to Advanced</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-trophy text-brandRed mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_outcome">Outcome:</span>
+<p class="text-gray-600" data-i18n="c_cn_outcome">Confident natural communication</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Course 2: English Courses -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 grid grid-cols-1 lg:grid-cols-12" id="course-english-section">
+<div class="lg:col-span-4 relative h-64 lg:h-auto overflow-hidden">
+<img alt="English Speaking Landmarks" class="w-full h-full object-cover" src="images/Home_English_Course.jpg">
+<div class="absolute top-4 left-4 rtl:left-auto rtl:right-4 bg-brandTeal text-white px-3 py-1.5 rounded-lg text-sm font-bold shadow-md">
+              English
+            </div>
+</div>
+<div class="lg:col-span-5 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r rtl:lg:border-r-0 rtl:lg:border-l border-gray-100">
+<div>
+<h3 class="text-2xl font-bold text-gray-900" data-i18n="course_en_detail_title">English Courses</h3>
+<p class="text-brandTeal font-semibold text-sm mt-1" data-i18n="course_en_detail_sub">Build Your English. Broaden Your World.</p>
+<p class="text-gray-600 text-sm mt-4 leading-relaxed" data-i18n="course_en_detail_text">
+                Courses tailored for children, teenagers, and adults to improve spoken confidence, academic grammar, IELTS/TOEFL readiness, and everyday workplace conversation.
+              </p>
+</div>
+<div class="mt-8 flex gap-3">
+<a class="px-6 py-2.5 bg-brandRed hover:bg-brandRed-hover text-white font-medium rounded-full text-sm shadow transition" href="#contact" onclick="inquireSpecificCourse('English Course')">
+<span data-i18n="inquire_this_course">Inquire for this Course</span>
+<i class="fa-solid fa-arrow-right ml-1.5 rtl:rotate-180 rtl:mr-1.5 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+</div>
+<div class="lg:col-span-3 p-6 bg-brandTeal-surface/50 flex flex-col justify-center space-y-4 text-xs sm:text-sm">
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-users text-brandTeal mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_for">For:</span>
+<p class="text-gray-600" data-i18n="c_en_for">Children, teens, and adults</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-bullseye text-brandTeal mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_goals">Goals:</span>
+<p class="text-gray-600" data-i18n="c_en_goals">Speak fluently and improve overall skills</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-book-open text-brandTeal mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_content">Content:</span>
+<p class="text-gray-600" data-i18n="c_en_content">Grammar, vocabulary, dynamic conversation</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-chart-line text-brandTeal mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_path">Path:</span>
+<p class="text-gray-600" data-i18n="c_en_path">Beginner (A1) to Advanced (C1)</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-trophy text-brandTeal mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_outcome">Outcome:</span>
+<p class="text-gray-600" data-i18n="c_en_outcome">Real-world English proficiency</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Course 3: Arabic & Jordanian Dialect -->
+<div class="bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100 grid grid-cols-1 lg:grid-cols-12" id="course-arabic-section">
+<div class="lg:col-span-4 relative h-64 lg:h-auto overflow-hidden">
+<img alt="Ancient Jordanian Architecture" class="w-full h-full object-cover" src="images/Home_Arabic_Course.jpg">
+<div class="absolute top-4 left-4 rtl:left-auto rtl:right-4 bg-amber-600 text-white px-3 py-1.5 rounded-lg text-sm font-bold shadow-md">
+              العربية Arabic
+            </div>
+</div>
+<div class="lg:col-span-5 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r rtl:lg:border-r-0 rtl:lg:border-l border-gray-100">
+<div>
+<h3 class="text-2xl font-bold text-gray-900" data-i18n="course_ar_detail_title">Arabic &amp; Jordanian Dialect</h3>
+<p class="text-brandTeal font-semibold text-sm mt-1" data-i18n="course_ar_detail_sub">Connect in Arabic. Feel at Home.</p>
+<p class="text-gray-600 text-sm mt-4 leading-relaxed" data-i18n="course_ar_detail_text">
+                Learn Modern Standard Arabic (MSA) for reading and writing alongside authentic Jordanian spoken dialect (Ammiya) with practical, real-life cultural content.
+              </p>
+</div>
+<div class="mt-8 flex gap-3">
+<a class="px-6 py-2.5 bg-brandRed hover:bg-brandRed-hover text-white font-medium rounded-full text-sm shadow transition" href="#contact" onclick="inquireSpecificCourse('Arabic Course')">
+<span data-i18n="inquire_this_course">Inquire for this Course</span>
+<i class="fa-solid fa-arrow-right ml-1.5 rtl:rotate-180 rtl:mr-1.5 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+</div>
+<div class="lg:col-span-3 p-6 bg-brandTeal-surface/50 flex flex-col justify-center space-y-4 text-xs sm:text-sm">
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-users text-amber-600 mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_for">For:</span>
+<p class="text-gray-600" data-i18n="c_ar_for">Expats, diplomats, and international students</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-bullseye text-amber-600 mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_goals">Goals:</span>
+<p class="text-gray-600" data-i18n="c_ar_goals">Navigate Jordanian daily life with ease</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-book-open text-amber-600 mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_content">Content:</span>
+<p class="text-gray-600" data-i18n="c_ar_content">Modern Standard Arabic + Jordanian Dialect</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-chart-line text-amber-600 mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_path">Path:</span>
+<p class="text-gray-600" data-i18n="c_ar_path">GPA Immersion Model + Survival Arabic</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<i class="fa-solid fa-trophy text-amber-600 mt-1"></i>
+<div>
+<span class="font-bold text-gray-800" data-i18n="c_outcome">Outcome:</span>
+<p class="text-gray-600" data-i18n="c_ar_outcome">Natural Arabic cultural integration</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+<div class="relative rounded-2xl overflow-hidden shadow-xl bg-brandTeal text-white">
+<div class="relative z-10 px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4 text-center md:text-left rtl:md:text-right">
+<div class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-3xl text-brandYellow flex-shrink-0 hidden sm:flex">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+<div>
+<h3 class="text-2xl font-bold" data-i18n="banner_courses_title">Find the Right Course for You</h3>
+<p class="text-gray-200 text-sm mt-1" data-i18n="banner_courses_subtitle">Get in touch with us for personalized course advice.</p>
+</div>
+</div>
+<a class="inline-flex items-center px-8 py-3 bg-brandRed hover:bg-brandRed-hover text-white font-semibold rounded-full shadow-md whitespace-nowrap" href="#contact" onclick="handleInquireClick()">
+<span data-i18n="nav_contact">Contact Us</span>
+<i class="fa-solid fa-arrow-right ml-2 rtl:rotate-180 rtl:mr-2 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+</div>
+</section>
+</div>
+<!-- END: Page 3 Courses -->
+<!-- ========================================== -->
+<!-- PAGE 4: OUR APPROACH PAGE                  -->
+<!-- ========================================== -->
+<div class="page-view hidden" id="page-approach">
+<section class="relative bg-brandTeal text-white overflow-hidden pb-16 pt-12 md:pt-16 lg:pb-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 space-y-4 text-center lg:text-left rtl:lg:text-right">
+<h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+<span data-i18n="appr_title_1">Our</span> <span class="text-brandYellow" data-i18n="appr_title_2">Approach</span>
+</h1>
+<h2 class="text-2xl font-bold text-gray-100" data-i18n="appr_subtitle">Learn More. Experience More.</h2>
+<p class="text-gray-200 text-base sm:text-lg leading-relaxed pt-2 max-w-2xl" data-i18n="appr_desc">
+                At JCT, we believe language learning goes beyond the classroom. Our approach combines effective interactive teaching, cultural immersion, and personalized support to help you thrive in Jordan and beyond.
+              </p>
+</div>
+<div class="lg:col-span-5">
+<div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 bg-brandTeal-dark">
+<img alt="Collaborative learning at JCT" class="w-full h-72 object-cover" src="images/Approach_International_Classroom.jpg">
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-14">
+<div class="flex items-center justify-center gap-4 mb-2">
+<div class="h-0.5 w-12 bg-brandTeal/30 hidden sm:block"></div>
+<h2 class="text-3xl font-extrabold text-brandTeal" data-i18n="appr_sec_title">Our Teaching Highlights</h2>
+<div class="h-0.5 w-12 bg-brandTeal/30 hidden sm:block"></div>
+</div>
+<p class="text-gray-600 text-sm sm:text-base" data-i18n="appr_sec_sub">A unique learning experience, designed for real life.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+<!-- Highlight 1 -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border border-gray-100 transition group flex flex-col">
+<div class="h-44 relative overflow-hidden">
+<img alt="Teacher at whiteboard teaching" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" src="images/Approach_Teaching_Team.jpg">
+<div class="absolute -bottom-5 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-brandTeal text-white flex items-center justify-center shadow-lg border-2 border-white text-lg">
+<i class="fa-solid fa-comment-dots"></i>
+</div>
+</div>
+<div class="pt-8 pb-6 px-6 text-center flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-bold text-gray-900 text-lg mb-2" data-i18n="hi_1_t">Practical Communication</h3>
+<p class="text-gray-600 text-sm" data-i18n="hi_1_d">Focus on real-life conversations from day one.</p>
+</div>
+</div>
+</div>
+<!-- Highlight 2 -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border border-gray-100 transition group flex flex-col">
+<div class="h-44 relative overflow-hidden">
+<img alt="Petra Jordan" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" src="images/Approach_Petra.jpg">
+<div class="absolute -bottom-5 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-brandTeal text-white flex items-center justify-center shadow-lg border-2 border-white text-lg">
+<i class="fa-solid fa-landmark"></i>
+</div>
+</div>
+<div class="pt-8 pb-6 px-6 text-center flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-bold text-gray-900 text-lg mb-2" data-i18n="hi_2_t">Language &amp; Cultural Integration</h3>
+<p class="text-gray-600 text-sm" data-i18n="hi_2_d">Learn the language and discover the rich culture together.</p>
+</div>
+</div>
+</div>
+<!-- Highlight 3 -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border border-gray-100 transition group flex flex-col">
+<div class="h-44 relative overflow-hidden">
+<img alt="Active participatory learning session" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" src="images/Approach_International_Classroom.jpg">
+<div class="absolute -bottom-5 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-brandTeal text-white flex items-center justify-center shadow-lg border-2 border-white text-lg">
+<i class="fa-solid fa-users-rays"></i>
+</div>
+</div>
+<div class="pt-8 pb-6 px-6 text-center flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-bold text-gray-900 text-lg mb-2" data-i18n="hi_3_t">GPA Participatory Learning Model</h3>
+<p class="text-gray-600 text-sm" data-i18n="hi_3_d">Be active. Practice more. Learn faster and retain longer.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Highlight 4 -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border border-gray-100 transition group flex flex-col">
+<div class="h-48 relative overflow-hidden">
+<img alt="1-on-1 tutoring and mentoring" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" src="images/Approach_Consultant.jpg">
+<div class="absolute -bottom-5 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-brandTeal text-white flex items-center justify-center shadow-lg border-2 border-white text-lg">
+<i class="fa-solid fa-user-check"></i>
+</div>
+</div>
+<div class="pt-8 pb-6 px-6 text-center flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-bold text-gray-900 text-lg mb-2" data-i18n="hi_4_t">Personalized Learning Support</h3>
+<p class="text-gray-600 text-sm" data-i18n="hi_4_d">A flexible learning plan designed specifically to fit your individual goals.</p>
+</div>
+</div>
+</div>
+<!-- Highlight 5 -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border border-gray-100 transition group flex flex-col">
+<div class="h-48 relative overflow-hidden">
+<img alt="International students gathering" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" src="images/Approach_Students.jpg">
+<div class="absolute -bottom-5 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-brandTeal text-white flex items-center justify-center shadow-lg border-2 border-white text-lg">
+<i class="fa-solid fa-earth-africa"></i>
+</div>
+</div>
+<div class="pt-8 pb-6 px-6 text-center flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-bold text-gray-900 text-lg mb-2" data-i18n="hi_5_t">International Learning Community</h3>
+<p class="text-gray-600 text-sm" data-i18n="hi_5_d">Connect, share experiences, and grow together in a multicultural environment.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+<div class="relative rounded-2xl overflow-hidden shadow-xl bg-brandTeal text-white">
+<div class="relative z-10 px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4 text-center md:text-left rtl:md:text-right">
+<div class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-3xl text-brandYellow flex-shrink-0 hidden sm:flex">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+<div>
+<h3 class="text-2xl font-bold" data-i18n="banner_appr_title">Start Your Language Journey with JCT</h3>
+<p class="text-gray-200 text-sm mt-1" data-i18n="banner_appr_subtitle">Experience our unique approach and see the real difference.</p>
+</div>
+</div>
+<a class="inline-flex items-center px-8 py-3.5 bg-brandRed hover:bg-brandRed-hover text-white font-semibold rounded-full shadow-md whitespace-nowrap" href="#contact" onclick="handleInquireClick()">
+<span data-i18n="inquire_now">Inquire Now</span>
+<i class="fa-solid fa-arrow-right ml-2 rtl:rotate-180 rtl:mr-2 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+</div>
+</section>
+</div>
+<!-- END: Page 4 Our Approach -->
+<!-- ========================================== -->
+<!-- PAGE 5: CONTACT US PAGE                    -->
+<!-- ========================================== -->
+<div class="page-view hidden" id="page-contact">
+<section class="relative bg-brandTeal text-white overflow-hidden pb-16 pt-12 md:pt-16 lg:pb-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 space-y-4 text-center lg:text-left rtl:lg:text-right">
+<h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+<span data-i18n="contact_title_1">Contact</span> <span class="text-brandYellow" data-i18n="contact_title_2">Us</span>
+</h1>
+<h2 class="text-2xl font-bold text-gray-100" data-i18n="contact_subtitle">We'd Love to Hear from You</h2>
+<p class="text-gray-200 text-base sm:text-lg leading-relaxed pt-2 max-w-xl" data-i18n="contact_desc">
+                Get in touch with us for course inquiries, placement tests, more information, or personalized advice.
+              </p>
+</div>
+<div class="lg:col-span-5">
+<div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 bg-brandTeal-dark">
+<img alt="Friendly JCT Educational Advisor" class="w-full h-72 object-cover" src="images/Contact_Hero_Consultant.jpg">
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<div class="lg:col-span-4 space-y-5">
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-start gap-4 hover:shadow-md transition">
+<div class="w-12 h-12 rounded-xl bg-brandTeal-surface text-brandTeal flex items-center justify-center text-xl flex-shrink-0">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 text-base mb-1" data-i18n="c_addr_title">Our Address</h4>
+<p class="text-gray-600 text-sm" data-i18n="c_addr_val">123 Education Street, Amman, Jordan</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-start gap-4 hover:shadow-md transition">
+<div class="w-12 h-12 rounded-xl bg-brandTeal-surface text-brandTeal flex items-center justify-center text-xl flex-shrink-0">
+<i class="fa-solid fa-phone"></i>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 text-base mb-1" data-i18n="c_phone_title">Phone</h4>
+<a class="text-brandTeal hover:text-brandRed font-medium text-sm transition" dir="ltr" href="tel:+96261234567">
+                  +962 6 123 4567
+                </a>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-start gap-4 hover:shadow-md transition">
+<div class="w-12 h-12 rounded-xl bg-brandTeal-surface text-brandTeal flex items-center justify-center text-xl flex-shrink-0">
+<i class="fa-solid fa-envelope"></i>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 text-base mb-1" data-i18n="c_email_title">Email</h4>
+<a class="text-brandTeal hover:text-brandRed font-medium text-sm transition" href="mailto:info@jct-edu.com">
+                  info@jct-edu.com
+                </a>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl flex-shrink-0">
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 text-base" data-i18n="c_wa_title">Chat on WhatsApp</h4>
+<p class="text-xs text-gray-500" data-i18n="c_wa_desc">Quickly get answers from our advisors!</p>
+</div>
+</div>
+<a class="w-full inline-flex items-center justify-center py-2.5 px-4 bg-brandTeal hover:bg-brandTeal-dark text-white text-sm font-semibold rounded-xl transition shadow-sm" href="https://wa.me/96261234567" rel="noopener noreferrer" target="_blank">
+<span data-i18n="c_wa_btn">Chat Now</span>
+<i class="fa-solid fa-arrow-right ml-2 rtl:rotate-180 rtl:mr-2 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+<div class="pt-4 text-center">
+<span class="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-3" data-i18n="footer_follow">Follow Us</span>
+<div class="flex items-center justify-center gap-3">
+<a class="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 flex items-center justify-center text-brandTeal hover:text-brandRed hover:shadow transition" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+<a class="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 flex items-center justify-center text-brandTeal hover:text-brandRed hover:shadow transition" href="#"><i class="fa-brands fa-instagram"></i></a>
+<a class="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 flex items-center justify-center text-brandTeal hover:text-brandRed hover:shadow transition" href="#"><i class="fa-brands fa-youtube"></i></a>
+<a class="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 flex items-center justify-center text-brandTeal hover:text-brandRed hover:shadow transition" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8">
+<div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-gray-100" id="inquiry-form-card">
+<div class="mb-6">
+<h3 class="text-2xl font-bold text-gray-900" data-i18n="form_title">Send Us a Message</h3>
+<p class="text-gray-500 text-sm mt-1" data-i18n="form_subtitle">Fill out the form and we'll get back to you as soon as possible.</p>
+</div>
+<div class="hidden mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 animate-fadeIn" id="form-success-banner">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-circle-check text-xl text-emerald-600"></i>
+<div>
+<h5 class="font-bold text-sm" data-i18n="form_success_title">Message Sent Successfully!</h5>
+<p class="text-xs text-emerald-700" data-i18n="form_success_desc">Thank you for reaching out to JCT. Our education consultant will respond within 24 hours.</p>
+</div>
+</div>
+</div>
+<form class="space-y-5" id="contact-inquiry-form" onsubmit="handleFormSubmit(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-xs font-semibold text-gray-700 mb-1.5" data-i18n="form_label_name" for="contact-name">Name *</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 rtl:left-auto rtl:right-0 pl-3.5 rtl:pl-0 rtl:pr-3.5 flex items-center pointer-events-none text-gray-400">
+<i class="fa-regular fa-user text-sm"></i>
+</div>
+<input class="w-full pl-10 rtl:pl-3 rtl:pr-10 pr-3 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-brandTeal focus:ring-1 focus:ring-brandTeal transition" id="contact-name" placeholder="Your Name" required="" type="text">
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-gray-700 mb-1.5" data-i18n="form_label_contact" for="contact-phone-email">Phone or Email *</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 rtl:left-auto rtl:right-0 pl-3.5 rtl:pl-0 rtl:pr-3.5 flex items-center pointer-events-none text-gray-400">
+<i class="fa-regular fa-envelope text-sm"></i>
+</div>
+<input class="w-full pl-10 rtl:pl-3 rtl:pr-10 pr-3 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-brandTeal focus:ring-1 focus:ring-brandTeal transition" id="contact-phone-email" placeholder="Phone number or Email" required="" type="text">
+</div>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-gray-700 mb-1.5" data-i18n="form_label_course" for="contact-course-select">Interested Course *</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 rtl:left-auto rtl:right-0 pl-3.5 rtl:pl-0 rtl:pr-3.5 flex items-center pointer-events-none text-gray-400">
+<i class="fa-solid fa-graduation-cap text-sm"></i>
+</div>
+<select class="w-full pl-10 rtl:pl-3 rtl:pr-10 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-brandTeal focus:ring-1 focus:ring-brandTeal transition appearance-none" id="contact-course-select" required="">
+<option data-i18n="form_select_placeholder" disabled="" selected="" value="">Select a course</option>
+<option data-i18n="opt_chinese" value="Chinese Course">Chinese Courses (中文)</option>
+<option data-i18n="opt_english" value="English Course">English Courses</option>
+<option data-i18n="opt_arabic" value="Arabic Course">Arabic &amp; Jordanian Dialect</option>
+<option data-i18n="opt_trial" value="Trial Lesson Request">Free Trial Lesson</option>
+<option data-i18n="opt_general" value="General Inquiry">General Inquiries / Placement Test</option>
+</select>
+<div class="absolute inset-y-0 right-0 rtl:right-auto rtl:left-0 pr-3.5 rtl:pr-0 rtl:pl-3.5 flex items-center pointer-events-none text-gray-400">
+<i class="fa-solid fa-chevron-down text-xs"></i>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-gray-700 mb-1.5" data-i18n="form_label_msg" for="contact-message">Your Message *</label>
+<div class="relative">
+<div class="absolute top-3 left-3.5 rtl:left-auto rtl:right-3.5 pointer-events-none text-gray-400">
+<i class="fa-regular fa-comment text-sm"></i>
+</div>
+<textarea class="w-full pl-10 rtl:pl-3 rtl:pr-10 pr-3 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-brandTeal focus:ring-1 focus:ring-brandTeal transition" id="contact-message" placeholder="Tell us how we can help..." required="" rows="4"></textarea>
+</div>
+</div>
+<div>
+<button class="w-full py-3.5 px-6 bg-brandRed hover:bg-brandRed-hover text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group" id="submit-btn" type="submit">
+<span data-i18n="form_btn_send" id="submit-btn-text">Send Message</span>
+<i class="fa-regular fa-paper-plane rtl:rotate-180 text-sm transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" id="submit-btn-icon"></i>
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Embedded Map Visual Card -->
+<div class="mt-14 bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
+<div class="grid grid-cols-1 lg:grid-cols-12">
+<div class="lg:col-span-4 p-8 bg-brandTeal text-white flex flex-col justify-center">
+<div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-2xl text-brandYellow mb-4">
+<i class="fa-solid fa-location-dot"></i>
+</div>
+<h3 class="text-2xl font-bold mb-2" data-i18n="map_title">Find Us Here</h3>
+<p class="text-gray-200 text-sm mb-6" data-i18n="map_desc">Visit our welcoming center in Amman, Jordan. Parking and transit access available.</p>
+<div>
+<a class="inline-flex items-center px-5 py-2.5 bg-white text-brandTeal font-bold rounded-full text-xs hover:bg-gray-100 shadow transition" href="https://maps.google.com/?q=Amman+Jordan" rel="noopener noreferrer" target="_blank">
+<span data-i18n="map_btn">View on Google Maps</span>
+<i class="fa-solid fa-arrow-up-right-from-square ml-2 rtl:mr-2 rtl:ml-0 text-xs"></i>
+</a>
+</div>
+</div>
+<div class="lg:col-span-8 relative min-h-[220px] bg-slate-100 overflow-hidden">
+<img alt="Amman Map Visual Area" class="w-full h-full object-cover filter contrast-125 saturate-50 opacity-80" src="images/Home_CTA_Amman_Citadel.jpg">
+<div class="absolute inset-0 bg-brandTeal/30 backdrop-blur-[1px]"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 border border-brandRed">
+<span class="w-3 h-3 rounded-full bg-brandRed animate-ping"></span>
+<span class="text-xs font-extrabold text-gray-900 tracking-wide">JCT Education Center - عمان</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- END: Page 5 Contact Us -->
+</main>
+<!-- END: MainContentArea -->
+<!-- BEGIN: GlobalFooter -->
+<footer class="bg-brandTeal-deep text-white border-t border-brandTeal-dark mt-auto" data-purpose="site-footer">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+<div class="lg:col-span-4 space-y-4">
+<div class="flex items-center gap-3">
+<img src="images/logo.svg" alt="JCT Education Center logo" class="w-10 h-10 object-contain">
+<div>
+<span class="font-bold text-xl tracking-tight text-white block">JCT Education Center</span>
+</div>
+</div>
+<p class="text-xs text-gray-300 font-medium tracking-wider" data-i18n="footer_tagline">Language + Culture + Connection</p>
+<p class="text-xs text-gray-400 leading-relaxed max-w-sm" data-i18n="footer_desc">
+            Empowering students and professionals in Jordan through premier Chinese, English, and Arabic language and cultural programs.
+          </p>
+</div>
+<div class="lg:col-span-2">
+<h4 class="text-sm font-bold tracking-wider text-brandYellow uppercase mb-4" data-i18n="footer_quick_links">Quick Links</h4>
+<ul class="space-y-2.5 text-xs text-gray-300">
+<li><a class="hover:text-white transition" data-i18n="nav_home" href="#home" onclick="navigateToPage('home')">Home</a></li>
+<li><a class="hover:text-white transition" data-i18n="nav_about" href="#about" onclick="navigateToPage('about')">About Us</a></li>
+<li><a class="hover:text-white transition" data-i18n="nav_courses" href="#courses" onclick="navigateToPage('courses')">Courses</a></li>
+<li><a class="hover:text-white transition" data-i18n="nav_approach" href="#approach" onclick="navigateToPage('approach')">Our Approach</a></li>
+<li><a class="hover:text-white transition" data-i18n="nav_contact" href="#contact" onclick="navigateToPage('contact')">Contact Us</a></li>
+</ul>
+</div>
+<div class="lg:col-span-3">
+<h4 class="text-sm font-bold tracking-wider text-brandYellow uppercase mb-4" data-i18n="footer_contact_us">Contact Us</h4>
+<ul class="space-y-3 text-xs text-gray-300">
+<li class="flex items-start gap-2.5">
+<i class="fa-solid fa-location-dot text-brandRed mt-0.5"></i>
+<span data-i18n="c_addr_val">123 Education Street, Amman, Jordan</span>
+</li>
+<li class="flex items-center gap-2.5">
+<i class="fa-solid fa-phone text-brandRed"></i>
+<a class="hover:text-white transition" dir="ltr" href="tel:+96261234567">+962 6 123 4567</a>
+</li>
+<li class="flex items-center gap-2.5">
+<i class="fa-solid fa-envelope text-brandRed"></i>
+<a class="hover:text-white transition" href="mailto:info@jct-edu.com">info@jct-edu.com</a>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-3">
+<h4 class="text-sm font-bold tracking-wider text-brandYellow uppercase mb-4" data-i18n="footer_follow">Follow Us</h4>
+<div class="flex items-center gap-3">
+<a aria-label="Facebook" class="w-9 h-9 rounded-full bg-brandTeal-light hover:bg-brandRed text-white flex items-center justify-center text-sm transition" href="#">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+<a aria-label="Instagram" class="w-9 h-9 rounded-full bg-brandTeal-light hover:bg-brandRed text-white flex items-center justify-center text-sm transition" href="#">
+<i class="fa-brands fa-instagram"></i>
+</a>
+<a aria-label="YouTube" class="w-9 h-9 rounded-full bg-brandTeal-light hover:bg-brandRed text-white flex items-center justify-center text-sm transition" href="#">
+<i class="fa-brands fa-youtube"></i>
+</a>
+<a aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-brandTeal-light hover:bg-brandRed text-white flex items-center justify-center text-sm transition" href="#">
+<i class="fa-brands fa-linkedin-in"></i>
+</a>
+</div>
+<div class="mt-6 pt-4 border-t border-brandTeal">
+<span class="text-[11px] text-gray-400 block mb-1" data-i18n="footer_hours_title">Office Hours</span>
+<span class="text-xs text-gray-300 block" data-i18n="footer_hours_val">Sun – Thu: 9:00 AM – 8:00 PM</span>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-6 border-t border-brandTeal-light/30 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+<div>
+          © <span id="copyright-year">2026</span> JCT Education Center. <span data-i18n="all_rights_reserved">All rights reserved.</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:text-white transition" onclick="setLanguage('en')">English</button>
+<span>|</span>
+<button class="hover:text-white transition font-arabic" onclick="setLanguage('ar')">العربية</button>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: GlobalFooter -->
+<!-- BEGIN: ApplicationScripts -->
+<script data-purpose="i18n-dictionary">
+    const translations = {
+      en: {
+        header_tagline: "Language + Culture + Connection",
+        nav_home: "Home",
+        nav_about: "About Us",
+        nav_courses: "Courses",
+        nav_approach: "Our Approach",
+        nav_contact: "Contact Us",
+        inquire_now: "Inquire Now",
+        home_hero_title_1: "Learn Languages.",
+        home_hero_title_2: "Connect Cultures.",
+        home_hero_subtitle: "JCT Education Center – Language + Culture + Connection",
+        home_cta_inquire: "Inquire About Courses",
+        home_cta_trial: "Book a Trial Lesson",
+        badge_amman: "📍 Amman, Jordan",
+        badge_in_person: "Interactive On-Campus & Online",
+        sec_our_courses_title: "Our Language Courses",
+        course_cn_title: "Chinese Courses",
+        course_cn_desc: "Learn Chinese, Explore China. From basic tones to conversational fluency.",
+        course_en_title: "English Courses",
+        course_en_desc: "For All Ages. Academic mastery, work communication, and conversational skills.",
+        course_ar_title: "Arabic & Jordanian Dialect",
+        course_ar_desc: "Speak Arabic, Feel at Home. Modern Standard Arabic and authentic Jordanian Ammiya.",
+        learn_more: "Learn More",
+        inquire_this_course: "Inquire for this Course",
+        sec_why_title: "Why Choose JCT?",
+        feat_1_title: "Practical Learning",
+        feat_1_desc: "Real-life language skills you can use immediately in daily social and work settings.",
+        feat_2_title: "Cultural Integration",
+        feat_2_desc: "Discover new cultures through hands-on activities, exchanges, and cultural immersion.",
+        feat_3_title: "Personalized Support",
+        feat_3_desc: "A customized learning plan tailored to your personal schedule, pace, and ambitions.",
+        feat_4_title: "International Community",
+        feat_4_desc: "Connect globally with students, travelers, and expats living in Jordan.",
+        quote_1: "JCT helped me improve my Chinese and make great friends from different countries! The immersive environment is incredible.",
+        author_1: "— Sarah, International Student",
+        quote_2: "The Jordanian Dialect course gave me the exact confidence I needed to navigate daily life in Amman smoothly.",
+        author_2: "— David, Expat & Researcher",
+        quote_3: "The English lessons gave me both the fluency and the confidence to advance my career at a multinational company.",
+        author_3: "— Noor, Marketing Professional",
+        banner_home_title: "Start Your Language Journey Today!",
+        banner_home_subtitle: "Join JCT and open the door to a more connected world.",
+        about_title_1: "About",
+        about_title_2: "Bridging Languages, Building Connections",
+        about_hero_desc: "JCT Education Center is a professional language education institution in Amman, Jordan, dedicated to helping learners master languages, understand diverse cultures, and forge genuine connections.",
+        about_col1_title: "Our Mission",
+        about_col1_desc: "To provide high-quality language education that connects people, cultures, and opportunities in Jordan and beyond.",
+        about_col2_title: "Our Core Values",
+        val_lang: "Language",
+        val_cult: "Culture",
+        val_conn: "Connection",
+        about_col2_desc: "We believe language is more than words — it's a bridge to new cultures, greater opportunities, and lasting friendships.",
+        about_col3_title: "Why Choose JCT?",
+        about_point_1: "Expert Native Teachers",
+        about_point_2: "Practical & Interactive Learning",
+        about_point_3: "Rich Cultural Immersion Experience",
+        about_point_4: "Personalized Learning Support",
+        about_point_5: "A Welcoming International Community",
+        team_title: "Our Teaching Team",
+        team_desc: "Our team includes experienced native-speaking teachers and professional educators who are passionate about interactive teaching, linguistic excellence, and cultural exchange.",
+        team_btn: "Meet Our Team",
+        banner_about_title: "Join JCT — Your Language Journey Starts Here!",
+        banner_about_subtitle: "Learn. Connect. Belong.",
+        courses_title_1: "Our",
+        courses_title_2: "Courses",
+        courses_subtitle: "Learn. Practice. Achieve.",
+        courses_desc: "At JCT, we offer high-quality language courses in Chinese, English, and Arabic (Jordanian dialect), designed to help you communicate confidently in real-life situations.",
+        course_cn_detail_title: "Chinese Courses",
+        course_cn_detail_sub: "Explore China. Speak Chinese.",
+        course_cn_detail_text: "Our Chinese courses are designed for learners of all levels, from beginners looking to master pinyin and daily conversation, to professionals preparing for HSK certification and business trade.",
+        course_en_detail_title: "English Courses",
+        course_en_detail_sub: "Build Your English. Broaden Your World.",
+        course_en_detail_text: "Courses tailored for children, teenagers, and adults to improve spoken confidence, academic grammar, IELTS/TOEFL readiness, and everyday workplace conversation.",
+        course_ar_detail_title: "Arabic & Jordanian Dialect Courses",
+        course_ar_detail_sub: "Connect in Arabic. Feel at Home.",
+        course_ar_detail_text: "Learn Modern Standard Arabic (MSA) for reading and writing alongside authentic Jordanian spoken dialect (Ammiya) with practical, real-life cultural content.",
+        c_for: "For:",
+        c_cn_for: "Students, professionals, and enthusiasts",
+        c_goals: "Goals:",
+        c_cn_goals: "Communicate in daily and work situations",
+        c_content: "Content:",
+        c_cn_content: "Speaking, listening, reading, characters",
+        c_path: "Path:",
+        c_cn_path: "Structured levels: Basic to Advanced",
+        c_outcome: "Outcome:",
+        c_cn_outcome: "Confident natural communication",
+        c_en_for: "Children, teens, and adults",
+        c_en_goals: "Speak fluently and improve overall skills",
+        c_en_content: "Grammar, vocabulary, dynamic conversation",
+        c_en_path: "Beginner (A1) to Advanced (C1)",
+        c_en_outcome: "Real-world English proficiency",
+        c_ar_for: "Expats, diplomats, and international students",
+        c_ar_goals: "Navigate Jordanian daily life with ease",
+        c_ar_content: "Modern Standard Arabic + Jordanian Dialect",
+        c_ar_path: "GPA Immersion Model + Survival Arabic",
+        c_ar_outcome: "Natural Arabic cultural integration",
+        banner_courses_title: "Find the Right Course for You",
+        banner_courses_subtitle: "Get in touch with us for personalized course advice.",
+        appr_title_1: "Our",
+        appr_title_2: "Approach",
+        appr_subtitle: "Learn More. Experience More.",
+        appr_desc: "At JCT, we believe language learning goes beyond the classroom. Our approach combines effective interactive teaching, cultural immersion, and personalized support to help you thrive in Jordan and beyond.",
+        appr_sec_title: "Our Teaching Highlights",
+        appr_sec_sub: "A unique learning experience, designed for real life.",
+        hi_1_t: "Practical Communication",
+        hi_1_d: "Focus on real-life conversations from day one.",
+        hi_2_t: "Language & Cultural Integration",
+        hi_2_d: "Learn the language and discover the rich culture together.",
+        hi_3_t: "GPA Participatory Learning Model",
+        hi_3_d: "Be active. Practice more. Learn faster and retain longer.",
+        hi_4_t: "Personalized Learning Support",
+        hi_4_d: "A flexible learning plan designed specifically to fit your individual goals.",
+        hi_5_t: "International Learning Community",
+        hi_5_d: "Connect, share experiences, and grow together in a multicultural environment.",
+        banner_appr_title: "Start Your Language Journey with JCT",
+        banner_appr_subtitle: "Experience our unique approach and see the real difference.",
+        contact_title_1: "Contact",
+        contact_title_2: "Us",
+        contact_subtitle: "We'd Love to Hear from You",
+        contact_desc: "Get in touch with us for course inquiries, placement tests, more information, or personalized advice.",
+        c_addr_title: "Our Address",
+        c_addr_val: "123 Education Street, Amman, Jordan",
+        c_phone_title: "Phone",
+        c_email_title: "Email",
+        c_wa_title: "Chat on WhatsApp",
+        c_wa_desc: "Quickly get answers from our advisors!",
+        c_wa_btn: "Chat Now",
+        form_title: "Send Us a Message",
+        form_subtitle: "Fill out the form and we'll get back to you as soon as possible.",
+        form_label_name: "Name *",
+        form_label_contact: "Phone or Email *",
+        form_label_course: "Interested Course *",
+        form_select_placeholder: "Select a course",
+        opt_chinese: "Chinese Courses (中文)",
+        opt_english: "English Courses",
+        opt_arabic: "Arabic & Jordanian Dialect",
+        opt_trial: "Free Trial Lesson",
+        opt_general: "General Inquiries / Placement Test",
+        form_label_msg: "Your Message *",
+        form_btn_send: "Send Message",
+        form_success_title: "Message Sent Successfully!",
+        form_success_desc: "Thank you for reaching out to JCT. Our education consultant will respond within 24 hours.",
+        map_title: "Find Us Here",
+        map_desc: "Visit our welcoming center in Amman, Jordan. Parking and transit access available.",
+        map_btn: "View on Google Maps",
+        footer_tagline: "Language + Culture + Connection",
+        footer_desc: "Empowering students and professionals in Jordan through premier Chinese, English, and Arabic language and cultural programs.",
+        footer_quick_links: "Quick Links",
+        footer_contact_us: "Contact Us",
+        footer_follow: "Follow Us",
+        footer_hours_title: "Office Hours",
+        footer_hours_val: "Sun – Thu: 9:00 AM – 8:00 PM",
+        all_rights_reserved: "All rights reserved."
+      },
+      ar: {
+        header_tagline: "لغة + ثقافة + تواصل",
+        nav_home: "الرئيسية",
+        nav_about: "من نحن",
+        nav_courses: "دوراتنا",
+        nav_approach: "منهجيتنا",
+        nav_contact: "اتصل بنا",
+        inquire_now: "استفسر الآن",
+        home_hero_title_1: "تعلم اللغات.",
+        home_hero_title_2: "تواصل مع الثقافات.",
+        home_hero_subtitle: "مركز JCT التعليمي – لغة + ثقافة + تواصل",
+        home_cta_inquire: "استفسر عن الدورات",
+        home_cta_trial: "احجز درساً تجريبياً",
+        badge_amman: "📍 عمّان، الأردن",
+        badge_in_person: "تعليم تفاعلي حضوري وعبر الإنترنت",
+        sec_our_courses_title: "دوراتنا اللغوية",
+        course_cn_title: "دورات اللغة الصينية",
+        course_cn_desc: "تعلم الصينية، واكتشف الصين. من الأصوات الأساسية إلى الطلاقة.",
+        course_en_title: "دورات اللغة الإنجليزية",
+        course_en_desc: "لكافة الأعمار. إتقان أكاديمي، وتواصل مهني، ومحادثة واقعية.",
+        course_ar_title: "اللغة العربية واللهجة الأردنية",
+        course_ar_desc: "تحدث العربية واشعر وكأنك في بيتك. فصحى وعامية عملية.",
+        learn_more: "اعرف المزيد",
+        inquire_this_course: "استفسر عن هذه الدورة",
+        sec_why_title: "لماذا تختار JCT؟",
+        feat_1_title: "تعلم عملي",
+        feat_1_desc: "مهارات لغوية واقعية يمكنك تطبيقها فوراً في الحياة اليومية والعمل.",
+        feat_2_title: "اندماج ثقافي",
+        feat_2_desc: "اكتشف ثقافات جديدة من خلال الأنشطة والتبادل والمعايشة الثقافية.",
+        feat_3_title: "دعم مخصص",
+        feat_3_desc: "خطة تعليمية مخصصة تناسب وقتك ومستواك وأهدافك الشخصية.",
+        feat_4_title: "مجتمع دولي",
+        feat_4_desc: "تواصل مع طلاب وباحثين ومقيمين من مختلف أنحاء العالم في الأردن.",
+        quote_1: "ساعدني مركز JCT على تطوير لغتي الصينية وتكوين صداقات رائعة من جنسيات مختلفة! البيئة التعليمية ملهمة جداً.",
+        author_1: "— سارة، طالبة دولية",
+        quote_2: "منحتني دورة اللهجة الأردنية الثقة التامة للحديث مع الناس والتسوق والتنقل بكل أريحية في عمّان.",
+        author_2: "— ديفيد، باحث مقيم",
+        quote_3: "أسهمت دورات اللغة الإنجليزية في منحي الطلاقة والثقة اللازمة للترقي في وظيفتي بشركة دولية.",
+        author_3: "— نور، أخصائية تسويق",
+        banner_home_title: "ابدأ رحلتك اللغوية اليوم!",
+        banner_home_subtitle: "انضم إلى JCT وافتح الباب لعالم أوسع وأكثر تواصلاً.",
+        about_title_1: "عن",
+        about_title_2: "جسر بين اللغات، بناء للعلاقات",
+        about_hero_desc: "مركز JCT التعليمي مؤسسة تعليم لغات رائدة في عمّان، الأردن، مكرسة لمساعدة المتعلمين على إتقان اللغات وفهم الثقافات وبناء صلات إنسانية حقيقية.",
+        about_col1_title: "رسالتنا",
+        about_col1_desc: "تقديم تعليم لغوي عالي الجودة يربط بين الأفراد والثقافات والفرص في الأردن وحول العالم.",
+        about_col2_title: "قيمنا الجوهرية",
+        val_lang: "اللغة",
+        val_cult: "الثقافة",
+        val_conn: "التواصل",
+        about_col2_desc: "نؤمن بأن اللغة أكثر من مجرد كلمات — إنها جسر لثقافات جديدة، وفرص أكبر، وصداقات دائمة.",
+        about_col3_title: "لماذا تختار JCT؟",
+        about_point_1: "معلمون ناطقون أصليون ذوو خبرة واسعة",
+        about_point_2: "تعليم تطبيقي وتفاعلي مرح",
+        about_point_3: "تجربة معايشة ثقافية غنية",
+        about_point_4: "متابعة ودعم تعليمي فردي",
+        about_point_5: "مجتمع عالمي ودود وداعم",
+        team_title: "فريقنا التعليمي",
+        team_desc: "يضم فريقنا نخبة من الأساتذة والتربويين المتمرسين الشغوفين بالتعليم التفاعلي والتبادل الثقافي والإتقان اللغوي.",
+        team_btn: "تعرف على الفريق",
+        banner_about_title: "انضم إلى JCT — رحلتك اللغوية تبدأ هنا!",
+        banner_about_subtitle: "تعلّم. تواصل. انتمِ.",
+        courses_title_1: "دوراتنا",
+        courses_title_2: "المتخصصة",
+        courses_subtitle: "تعلّم. مارس. حقق أهدافك.",
+        courses_desc: "نقدم في JCT دورات متميزة في اللغة الصينية، والإنجليزية، والعربية (باللهجة الأردنية والفصحى) لمساعدتك على التواصل بثقة واقتدار.",
+        course_cn_detail_title: "دورات اللغة الصينية",
+        course_cn_detail_sub: "استكشف الصين. تحدث الصينية.",
+        course_cn_detail_text: "صُممت دوراتنا لكافة المستويات، من المبتدئين الساعين لتعلم النغمات والمحادثة، وحتى المحترفين الراغبين باجتياز اختبارات HSK واللغة التجارية.",
+        course_en_detail_title: "دورات اللغة الإنجليزية",
+        course_en_detail_sub: "طوّر لغتك الإنجليزية. وسّع آفاق عالمك.",
+        course_en_detail_text: "برامج مصممة للأطفال واليافعين والكبار لتعزيز الطلاقة الشفوية، والإعداد لامتحانات الآيلتس والتوفل، ومهارات العمل المهنية.",
+        course_ar_detail_title: "دورات اللغة العربية واللهجة الأردنية",
+        course_ar_detail_sub: "تواصل بالعربية. اشعر وكأنك في بيتك.",
+        course_ar_detail_text: "تعلّم العربية الفصحى المعاصرة للقراءة والكتابة، بالإضافة إلى اللهجة الأردنية المحكية بمحتوى حي وواقعي من قلب المجتمع الأردني.",
+        c_for: "الفئة المستهدفة:",
+        c_cn_for: "الطلاب، المهنيون، والمهتمون بالصين",
+        c_goals: "الأهداف:",
+        c_cn_goals: "التواصل في مواقف الحياة والعمل اليومية",
+        c_content: "المحتوى:",
+        c_cn_content: "محادثة، استماع، قراءة وكتابة الرموز",
+        c_path: "المسار:",
+        c_cn_path: "مستويات متدرجة: من التأسيسي إلى المتقدم",
+        c_outcome: "النتيجة:",
+        c_cn_outcome: "تواصل طبيعي وثقة عالية",
+        c_en_for: "الأطفال، الشباب، والبالغون",
+        c_en_goals: "التحدث بطلاقة وإتقان المهارات المتكاملة",
+        c_en_content: "قواعد، مفردات، وحوارات يومية وأكاديمية",
+        c_en_path: "من المستوى التمهيدي (A1) للمتقدم (C1)",
+        c_en_outcome: "إتقان عملي جاهز لسوق العمل",
+        c_ar_for: "المغتربون، الدبلوماسيون، والطلاب الأجانب",
+        c_ar_goals: "الاندماج بسهولة في المجتمع الأردني",
+        c_ar_content: "العربية الفصحى + العامية الأردنية الحية",
+        c_ar_path: "منهج GPA التشاركي + عربية الطوارئ والمحادثة",
+        c_ar_outcome: "اندماج ثقافي وتواصل لغوي عفوي",
+        banner_courses_title: "اعثر على الدورة الأنسب لك",
+        banner_courses_subtitle: "تواصل معنا للحصول على استشارة ومستوى تجريبي ملائم.",
+        appr_title_1: "منهجنا",
+        appr_title_2: "التعليمي",
+        appr_subtitle: "تعلّم أكثر. اختبر تجربة أعمق.",
+        appr_desc: "في JCT، نؤمن بأن تعلم اللغة يتجاوز حدود الصف التقليدي. يجمع أسلوبنا بين التعليم التفاعلي، والمعايشة الثقافية، والدعم المخصص لتمكينك في الأردن والعالم.",
+        appr_sec_title: "أبرز ملامح أسلوبنا التدريسي",
+        appr_sec_sub: "تجربة تعلم فريدة مصممة لمواقف الحياة الواقعية.",
+        hi_1_t: "تواصل واقعي",
+        hi_1_d: "التركيز على المحادثة الحقيقية منذ اليوم الأول.",
+        hi_2_t: "تكامل لغوي وثقافي",
+        hi_2_d: "تعلم اللغة واستكشف تفاصيل الثقافة معاً.",
+        hi_3_t: "نموذج GPA للتعلم التشاركي",
+        hi_3_d: "كن مشاركاً فاعلاً. مارس أكثر وتعلّم أسرع.",
+        hi_4_t: "دعم تعليمي مخصص",
+        hi_4_d: "خطة مصممة بعناية تتناسب مع أهدافك الفردية.",
+        hi_5_t: "مجتمع تعلم دولي",
+        hi_5_d: "تواصل، وتبادل الخبرات، وانمُ في بيئة متعددة الثقافات.",
+        banner_appr_title: "ابدأ رحلتك اللغوية مع JCT",
+        banner_appr_subtitle: "جرّب أسلوبنا الفريد والمس الفرق الحقيقي بنفسك.",
+        contact_title_1: "اتصل",
+        contact_title_2: "بنا",
+        contact_subtitle: "يسعدنا دائماً تواصلك معنا",
+        contact_desc: "تواصل معنا للاستفسار عن الدورات، أو تحديد موعد اختبار تحديد المستوى، أو للحصول على مشورة مخصصة.",
+        c_addr_title: "عنواننا",
+        c_addr_val: "شارع التعليم 123، عمّان، الأردن",
+        c_phone_title: "الهاتف",
+        c_email_title: "البريد الإلكتروني",
+        c_wa_title: "محادثة واتساب مباشرة",
+        c_wa_desc: "احصل على ردود سريعة ومباشرة من مستشارينا!",
+        c_wa_btn: "تحدث معنا الآن",
+        form_title: "أرسل لنا رسالة",
+        form_subtitle: "يرجى ملء النموذج وسنتواصل معك بأسرع وقت ممكن.",
+        form_label_name: "الاسم *",
+        form_label_contact: "رقم الهاتف أو البريد الإلكتروني *",
+        form_label_course: "الدورة المرغوبة *",
+        form_select_placeholder: "اختر الدورة المناسبة",
+        opt_chinese: "دورات اللغة الصينية (中文)",
+        opt_english: "دورات اللغة الإنجليزية",
+        opt_arabic: "اللغة العربية واللهجة الأردنية",
+        opt_trial: "طلب درس تجريبي مجاني",
+        opt_general: "استفسارات عامة / اختبار مستوى",
+        form_label_msg: "رسالتك *",
+        form_btn_send: "إرسال الرسالة",
+        form_success_title: "تم إرسال رسالتك بنجاح!",
+        form_success_desc: "شكراً لتواصلك مع مركز JCT. سيتواصل معك مستشارنا التعليمي خلال 24 ساعة.",
+        map_title: "موقعنا على الخريطة",
+        map_desc: "تفضل بزيارة مركزنا في عمّان، الأردن. تتوفر مواقف سيارات وسهولة وصول.",
+        map_btn: "عرض على خرائط Google",
+        footer_tagline: "لغة + ثقافة + تواصل",
+        footer_desc: "تمكين الطلاب والمهنيين في الأردن من خلال أفضل برامج تعليم الصينية والإنجليزية والعربية والتبادل الثقافي.",
+        footer_quick_links: "روابط سريعة",
+        footer_contact_us: "معلومات الاتصال",
+        footer_follow: "تابعنا على",
+        footer_hours_title: "ساعات الدوام",
+        footer_hours_val: "الأحد – الخميس: 9:00 ص – 8:00 م",
+        all_rights_reserved: "جميع الحقوق محفوظة."
+      }
+    };
+  </script>
+<script data-purpose="app-router">
+    let currentLanguage = 'en';
 
+    function navigateToPage(pageId) {
+      const validPages = ['home', 'about', 'courses', 'approach', 'contact'];
+      if (!validPages.includes(pageId)) {
+        pageId = 'home';
+      }
+
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.add('hidden');
+        view.classList.remove('block');
+      });
+
+      const targetPage = document.getElementById(`page-${pageId}`);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+        targetPage.classList.add('block');
+      }
+
+      document.querySelectorAll('.nav-item').forEach(link => {
+        if (link.getAttribute('data-nav') === pageId) {
+          link.classList.add('text-brandRed', 'font-bold', 'border-b-2', 'border-brandRed');
+          link.classList.remove('text-gray-700', 'font-medium');
+        } else {
+          link.classList.remove('text-brandRed', 'font-bold', 'border-b-2', 'border-brandRed');
+          link.classList.add('text-gray-700', 'font-medium');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-item').forEach(link => {
+        if (link.getAttribute('data-nav') === pageId) {
+          link.classList.add('text-brandRed', 'font-bold', 'bg-red-50');
+          link.classList.remove('text-gray-700');
+        } else {
+          link.classList.remove('text-brandRed', 'font-bold', 'bg-red-50');
+          link.classList.add('text-gray-700');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '') || 'home';
+      navigateToPage(hash);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const initialHash = window.location.hash.replace('#', '') || 'home';
+      navigateToPage(initialHash);
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    });
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      if (menu.classList.contains('hidden')) {
+        menu.classList.remove('hidden');
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        menu.classList.add('hidden');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      menu.classList.add('hidden');
+      icon.classList.remove('fa-xmark');
+      icon.classList.add('fa-bars');
+    }
+  </script>
+<script data-purpose="language-engine">
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      const htmlEl = document.documentElement;
+      
+      if (lang === 'ar') {
+        htmlEl.setAttribute('lang', 'ar');
+        htmlEl.setAttribute('dir', 'rtl');
+        document.getElementById('mobile-lang-text').textContent = 'English';
+        
+        document.getElementById('lang-ar').classList.add('text-brandRed', 'font-bold');
+        document.getElementById('lang-ar').classList.remove('text-gray-600');
+        document.getElementById('lang-en').classList.remove('text-brandTeal', 'font-bold');
+        document.getElementById('lang-en').classList.add('text-gray-600');
+      } else {
+        htmlEl.setAttribute('lang', 'en');
+        htmlEl.setAttribute('dir', 'ltr');
+        document.getElementById('mobile-lang-text').textContent = 'العربية';
+
+        document.getElementById('lang-en').classList.add('text-brandTeal', 'font-bold');
+        document.getElementById('lang-en').classList.remove('text-gray-600');
+        document.getElementById('lang-ar').classList.remove('text-brandRed', 'font-bold');
+        document.getElementById('lang-ar').classList.add('text-gray-600');
+      }
+
+      const strings = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (strings[key]) {
+          el.textContent = strings[key];
+        }
+      });
+
+      const nameInput = document.getElementById('contact-name');
+      const contactInput = document.getElementById('contact-phone-email');
+      const msgInput = document.getElementById('contact-message');
+      
+      if (nameInput && contactInput && msgInput) {
+        if (lang === 'ar') {
+          nameInput.placeholder = 'اسمك الكريم';
+          contactInput.placeholder = 'رقم الهاتف أو البريد الإلكتروني';
+          msgInput.placeholder = 'أخبرنا كيف يمكننا مساعدتك...';
+        } else {
+          nameInput.placeholder = 'Your Name';
+          contactInput.placeholder = 'Phone number or Email';
+          msgInput.placeholder = 'Tell us how we can help...';
+        }
+      }
+
+      updateTestimonialDisplay();
+    }
+
+    function toggleLanguage() {
+      if (currentLanguage === 'en') {
+        setLanguage('ar');
+      } else {
+        setLanguage('en');
+      }
+    }
+  </script>
+<script data-purpose="testimonial-slider">
+    let currentTestimonialIndex = 2;
+    const testimonialsData = [
+      {
+        avatar: "images/Home_Testimonial_Student.jpg",
+        quoteKey: "quote_1",
+        authorKey: "author_1"
+      },
+      {
+        avatar: "images/Home_Testimonial_Student.jpg",
+        quoteKey: "quote_2",
+        authorKey: "author_2"
+      },
+      {
+        avatar: "images/Home_Testimonial_Student.jpg",
+        quoteKey: "quote_3",
+        authorKey: "author_3"
+      }
+    ];
+
+    function setTestimonial(index) {
+      currentTestimonialIndex = index;
+      updateTestimonialDisplay();
+    }
+
+    function updateTestimonialDisplay() {
+      const activeData = testimonialsData[currentTestimonialIndex];
+      const avatarEl = document.getElementById('testimonial-avatar');
+      const quoteEl = document.getElementById('testimonial-quote');
+      const authorEl = document.getElementById('testimonial-author');
+
+      if (avatarEl && quoteEl && authorEl) {
+        avatarEl.src = activeData.avatar;
+        quoteEl.textContent = translations[currentLanguage][activeData.quoteKey];
+        authorEl.textContent = translations[currentLanguage][activeData.authorKey];
+
+        for (let i = 0; i < 3; i++) {
+          const dot = document.getElementById(`dot-${i}`);
+          if (dot) {
+            if (i === currentTestimonialIndex) {
+              dot.classList.add('bg-brandRed', 'w-6');
+              dot.classList.remove('bg-gray-300', 'w-3');
+            } else {
+              dot.classList.remove('bg-brandRed', 'w-6');
+              dot.classList.add('bg-gray-300', 'w-3');
+            }
+          }
+        }
+      }
+    }
+
+    setInterval(() => {
+      const homePage = document.getElementById('page-home');
+      if (homePage && !homePage.classList.contains('hidden')) {
+        currentTestimonialIndex = (currentTestimonialIndex + 1) % 3;
+        updateTestimonialDisplay();
+      }
+    }, 7000);
+  </script>
+<script data-purpose="form-and-interactivity">
+    function handleInquireClick() {
+      navigateToPage('contact');
+      window.location.hash = '#contact';
+      setTimeout(() => {
+        const nameField = document.getElementById('contact-name');
+        if (nameField) nameField.focus();
+      }, 300);
+    }
+
+    function handleTrialLessonClick() {
+      navigateToPage('contact');
+      window.location.hash = '#contact';
+      setTimeout(() => {
+        const select = document.getElementById('contact-course-select');
+        if (select) {
+          select.value = 'Trial Lesson Request';
+        }
+        const nameField = document.getElementById('contact-name');
+        if (nameField) nameField.focus();
+      }, 300);
+    }
+
+    function navigateToCourse(courseKey) {
+      navigateToPage('courses');
+      window.location.hash = '#courses';
+      setTimeout(() => {
+        const el = document.getElementById(`course-${courseKey}-section`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 300);
+    }
+
+    function inquireSpecificCourse(courseName) {
+      navigateToPage('contact');
+      window.location.hash = '#contact';
+      setTimeout(() => {
+        const select = document.getElementById('contact-course-select');
+        if (select) {
+          select.value = courseName;
+        }
+        const nameField = document.getElementById('contact-name');
+        if (nameField) nameField.focus();
+      }, 300);
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-btn-text');
+      const submitIcon = document.getElementById('submit-btn-icon');
+      const successBanner = document.getElementById('form-success-banner');
+      const form = document.getElementById('contact-inquiry-form');
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-75');
+      const originalText = submitText.textContent;
+      submitText.textContent = currentLanguage === 'ar' ? 'جارٍ الإرسال...' : 'Sending...';
+      submitIcon.className = 'fa-solid fa-circle-notch fa-spin text-sm';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-75');
+        submitText.textContent = originalText;
+        submitIcon.className = 'fa-regular fa-paper-plane rtl:rotate-180 text-sm';
+
+        successBanner.classList.remove('hidden');
+        form.reset();
+
+        successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        setTimeout(() => {
+          successBanner.classList.add('hidden');
+        }, 6000);
+      }, 1000);
+    }
+  </script>
+<!-- END: ApplicationScripts -->
+
+</body></html>
